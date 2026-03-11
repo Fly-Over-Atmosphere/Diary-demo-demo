@@ -23,14 +23,15 @@ public class Diary {
     @NotBlank(message = "文章正文不能为空")
     private String content;
 
-    @NotBlank(message = "封面图片地址不能为空")
-    private String coverImg;
-
     @NotBlank(message = "发布状态不能为空")
     private String state; // 已发布/草稿
 
     @NotNull(message = "分类id不能为空")
     private Integer categoryId;
+
+    private String weather; // 天气
+
+    private String mood; // 心情
 
     private Integer createUser;
 

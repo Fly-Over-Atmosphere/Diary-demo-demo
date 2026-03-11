@@ -9,7 +9,7 @@
           <el-form-item label="日记标题" prop="title">
             <el-input v-model="form.title" placeholder="请输入日记标题" maxlength="64" show-word-limit></el-input>
           </el-form-item>
-  
+
           <el-form-item label="日记分类" prop="categoryId">
             <el-select v-model="form.categoryId" placeholder="请选择分类" style="width: 50%">
               <el-option
@@ -20,20 +20,34 @@
               ></el-option>
             </el-select>
           </el-form-item>
-  
-          <el-form-item label="日记封面" prop="coverImg">
-            <el-upload
-              class="cover-uploader"
-              :show-file-list="false"
-              :before-upload="beforeUpload"
-              :http-request="handleUpload"
-              accept="image/*"
-            >
-              <img v-if="form.coverImg" :src="form.coverImg" class="cover-image" />
-              <el-icon v-else class="cover-uploader-icon"><Plus /></el-icon>
-            </el-upload>
-            <div class="tips">建议上传尺寸为800*450的图片，大小不超过10MB</div>
+
+          <el-form-item label="天气" prop="weather">
+            <el-button-group>
+              <el-button 
+                v-for="weather in weatherOptions" 
+                :key="weather.value"
+                :type="form.weather === weather.value ? 'primary' : 'default'"
+                @click="form.weather = weather.value"
+              >
+                {{ weather.label }}
+              </el-button>
+            </el-button-group>
           </el-form-item>
+
+          <el-form-item label="心情" prop="mood">
+            <el-button-group>
+              <el-button 
+                v-for="mood in moodOptions" 
+                :key="mood.value"
+                :type="form.mood === mood.value ? 'primary' : 'default'"
+                @click="form.mood = mood.value"
+              >
+                {{ mood.label }}
+              </el-button>
+            </el-button-group>
+          </el-form-item>
+
+
   
           <el-form-item label="日记正文" prop="content">
             <!-- 富文本编辑器 -->
@@ -69,9 +83,8 @@
   import { useRoute, useRouter } from 'vue-router'
   import { ElMessage } from 'element-plus'
   // 适配diary.js的API引用
-  import { addDiaryAPI, updateDiaryAPI, getDiaryDetailAPI } from '@/api/diary'
+  import { addDiaryAPI, updateDiaryAPI, getDiaryDetailAPI, getDiaryListAPI } from '@/api/diary'
   import { getCategoryListAPI } from '@/api/category'
-  import { uploadFileAPI } from '@/api/upload'
   // 富文本编辑器
   import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
   import '@wangeditor/editor/dist/css/style.css'
@@ -87,36 +100,48 @@
   // 编辑器实例
   const editorRef = ref()
   
+  // 天气选项
+  const weatherOptions = ref([
+    { label: '晴天', value: 'sunny' },
+    { label: '多云', value: 'cloudy' },
+    { label: '雨天', value: 'rainy' },
+    { label: '雪天', value: 'snowy' },
+    { label: '阴天', value: 'overcast' }
+  ])
+
+  // 心情选项
+  const moodOptions = ref([
+    { label: '开心', value: 'happy' },
+    { label: '难过', value: 'sad' },
+    { label: '平静', value: 'calm' },
+    { label: '愤怒', value: 'angry' },
+    { label: '焦虑', value: 'anxious' }
+  ])
+
   // 表单数据（严格匹配接口文档3.1/3.2的请求参数）
   const form = ref({
     id: undefined,
     title: '',
     content: '',
-    coverImg: '',
     state: '',
-    categoryId: undefined
+    categoryId: undefined,
+    weather: '',
+    mood: ''
   })
   
   // 表单校验规则
   const rules = {
     title: [{ required: true, message: '请输入日记标题', trigger: 'blur' }],
     content: [{ required: true, message: '请输入日记正文', trigger: 'blur' }],
-    coverImg: [{ required: true, message: '请上传日记封面', trigger: 'change' }],
-    categoryId: [{ required: true, message: '请选择日记分类', trigger: 'change' }]
+    categoryId: [{ required: true, message: '请选择日记分类', trigger: 'change' }],
+    weather: [{ required: true, message: '请选择天气', trigger: 'change' }],
+    mood: [{ required: true, message: '请选择心情', trigger: 'change' }]
   }
   
   // 富文本编辑器配置
   const toolbarConfig = {}
   const editorConfig = {
-    placeholder: '请记录今天的心情和故事...',
-    MENU_CONF: {
-      uploadImage: {
-        async customUpload(file, insertFn) {
-          const res = await uploadFileAPI(file)
-          insertFn(res.data)
-        }
-      }
-    }
+    placeholder: '请记录今天的心情和故事...'
   }
   
   // 编辑器创建时保存实例
@@ -130,30 +155,6 @@
     if (editor == null) return
     editor.destroy()
   })
-  
-  // 上传前校验（严格匹配接口文档4.1的文件要求）
-  const beforeUpload = (file) => {
-    const isImage = file.type.startsWith('image/')
-    const isLt10M = file.size / 1024 / 1024 < 10
-  
-    if (!isImage) {
-      ElMessage.error('只能上传图片文件！')
-      return false
-    }
-    if (!isLt10M) {
-      ElMessage.error('图片大小不能超过10MB！')
-      return false
-    }
-    return true
-  }
-  
-  // 处理封面上传
-  const handleUpload = async (options) => {
-    const { file } = options
-    const res = await uploadFileAPI(file)
-    form.value.coverImg = res.data
-    ElMessage.success('封面上传成功')
-  }
   
   // 获取分类列表
   const getCategoryList = async () => {
@@ -171,13 +172,42 @@
   const handleSubmit = async (state) => {
     form.value.state = state
     await formRef.value.validate()
-  
+
+    if (!isEdit.value) {
+      // 检查是否已经存在同日期同分类的日记
+      const today = new Date()
+      const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+      
+      // 获取所有日记
+      const res = await getDiaryListAPI({ pageNum: 1, pageSize: 1000 })
+      const existingDiary = res.data.items.find(diary => {
+        const diaryDate = new Date(diary.createTime)
+        const diaryDateStr = `${diaryDate.getFullYear()}-${String(diaryDate.getMonth() + 1).padStart(2, '0')}-${String(diaryDate.getDate()).padStart(2, '0')}`
+        return diaryDateStr === dateStr && diary.categoryId === form.value.categoryId
+      })
+      
+      if (existingDiary) {
+        ElMessageBox.confirm('今天该分类下已经有一篇日记了，是否覆盖？', '提示', {
+          confirmButtonText: '覆盖',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async () => {
+          // 覆盖现有日记
+          form.value.id = existingDiary.id
+          await updateDiaryAPI(form.value)
+          ElMessage.success('日记更新成功')
+          router.push('/diary/list')
+        }).catch(() => {})
+        return
+      }
+    }
+
     if (isEdit.value) {
-      // 编辑模式：更新日记（严格调用接口文档3.2的/article接口）
+      // 编辑模式：更新日记
       await updateDiaryAPI(form.value)
       ElMessage.success('日记更新成功')
     } else {
-      // 新增模式：发布日记（严格调用接口文档3.1的/article接口）
+      // 新增模式：发布日记
       await addDiaryAPI(form.value)
       ElMessage.success('日记发布成功')
     }
@@ -186,10 +216,23 @@
   }
   
   // 页面加载
-  onMounted(() => {
-    getCategoryList()
+  onMounted(async () => {
+    await getCategoryList()
     if (isEdit.value) {
       getDiaryDetail()
+    } else {
+      // 自动填充标题为当前日期
+      const today = new Date()
+      const year = today.getFullYear()
+      const month = String(today.getMonth() + 1).padStart(2, '0')
+      const day = String(today.getDate()).padStart(2, '0')
+      form.value.title = `${year}-${month}-${day}`
+      
+      // 默认选择"日记"分类
+      const diaryCategory = categoryList.value.find(item => item.categoryName === '日记')
+      if (diaryCategory) {
+        form.value.categoryId = diaryCategory.id
+      }
     }
   })
   </script>
@@ -198,35 +241,47 @@
   .diary-edit-container {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 20px;
   }
-  .cover-uploader {
-    border: 1px dashed #d9d9d9;
-    border-radius: 6px;
-    cursor: pointer;
+  
+  .el-card {
+    background-color: #f9f3e9;
+    border: 1px solid #e8d8c3;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
     position: relative;
-    overflow: hidden;
-    width: 400px;
-    height: 225px;
+  }
+  
+  .el-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 28px,
+      #e8d8c3 28px,
+      #e8d8c3 29px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .el-form {
+    position: relative;
+    z-index: 1;
+  }
+  
+
+  
+  .el-button-group {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
   }
-  .cover-uploader:hover {
-    border-color: #409EFF;
-  }
-  .cover-uploader-icon {
-    font-size: 28px;
-    color: #8c939d;
-  }
-  .cover-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .tips {
-    font-size: 12px;
-    color: #909399;
-    margin-top: 8px;
+  
+  .el-button {
+    margin-bottom: 10px;
   }
   </style>
