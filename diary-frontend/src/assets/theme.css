@@ -1,0 +1,138 @@
+:root {
+  /* 默认主题 */
+  --primary-color: #409EFF;
+  --background-color: #f5f7fa;
+  --text-color: #303133;
+  --border-color: #dcdfe6;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --error-color: #f56c6c;
+  --info-color: #909399;
+}
+
+/* 春日·简约 */
+.spring-day {
+  --primary-color: #67c23a;
+  --background-color: #f8f9fa;
+  --text-color: #303133;
+  --border-color: #e9ecef;
+  --success-color: #85ce61;
+  --warning-color: #e6a23c;
+  --error-color: #f56c6c;
+  --info-color: #909399;
+}
+
+/* 春日·莫奈 */
+.spring-monet {
+  --primary-color: #7cb342;
+  --background-color: #f1f8e9;
+  --text-color: #2e7d32;
+  --border-color: #c8e6c9;
+  --success-color: #81c784;
+  --warning-color: #ffb74d;
+  --error-color: #ef5350;
+  --info-color: #78909c;
+}
+
+/* 夏日·简约 */
+.summer-day {
+  --primary-color: #1890ff;
+  --background-color: #f0f9ff;
+  --text-color: #303133;
+  --border-color: #d6e8ff;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --error-color: #ff4d4f;
+  --info-color: #8c8c8c;
+}
+
+/* 夏日·莫奈 */
+.summer-monet {
+  --primary-color: #2196f3;
+  --background-color: #e3f2fd;
+  --text-color: #1565c0;
+  --border-color: #90caf9;
+  --success-color: #4caf50;
+  --warning-color: #ff9800;
+  --error-color: #f44336;
+  --info-color: #64b5f6;
+}
+
+/* 秋日·简约 */
+.autumn-day {
+  --primary-color: #fa8c16;
+  --background-color: #fff7e6;
+  --text-color: #303133;
+  --border-color: #ffd591;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --error-color: #ff4d4f;
+  --info-color: #8c8c8c;
+}
+
+/* 秋日·莫奈 */
+.autumn-monet {
+  --primary-color: #f57c00;
+  --background-color: #fff3e0;
+  --text-color: #e65100;
+  --border-color: #ffcc80;
+  --success-color: #66bb6a;
+  --warning-color: #ffca28;
+  --error-color: #ef5350;
+  --info-color: #90a4ae;
+}
+
+/* 冬日·简约 */
+.winter-day {
+  --primary-color: #722ed1;
+  --background-color: #f0f2f5;
+  --text-color: #303133;
+  --border-color: #e4e7ed;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --error-color: #ff4d4f;
+  --info-color: #8c8c8c;
+}
+
+/* 冬日·莫奈 */
+.winter-monet {
+  --primary-color: #536dfe;
+  --background-color: #f3e5f5;
+  --text-color: #311b92;
+  --border-color: #ce93d8;
+  --success-color: #66bb6a;
+  --warning-color: #ffca28;
+  --error-color: #ef5350;
+  --info-color: #9575cd;
+}
+
+/* 应用主题变量到 Element Plus */
+.el-button--primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.el-card {
+  background-color: var(--background-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+.el-input__inner {
+  background-color: var(--background-color) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+.el-form-item__label {
+  color: var(--text-color) !important;
+}
+
+body {
+  background-color: var(--background-color) !important;
+  color: var(--text-color) !important;
+}
+
+/* 平滑过渡 */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}

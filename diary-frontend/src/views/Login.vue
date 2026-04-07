@@ -67,33 +67,92 @@
   </script>
   
   <style scoped>
+/* 登录页面容器 */
+.login-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 覆盖全局body样式 */
+.login-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  z-index: -1;
+}
+
+/* 登录卡片 */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background-color: #ffffff !important;
+  border: 1px solid #e6e6e6 !important;
+}
+
+/* 标题 */
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #303133 !important;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* 提交按钮 */
+.submit-btn {
+  width: 100%;
+  background-color: #409EFF !important;
+  border-color: #409EFF !important;
+}
+
+/* 提示文字 */
+.tips {
+  text-align: center;
+  color: #909399 !important;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* 输入框样式 */
+.login-card :deep(.el-input__inner) {
+  background-color: #ffffff !important;
+  border-color: #dcdfe6 !important;
+  color: #303133 !important;
+}
+
+/* 表单标签 */
+.login-card :deep(.el-form-item__label) {
+  color: #303133 !important;
+}
+
+/* 移除过渡效果 */
+.login-container,
+.login-container * {
+  transition: none !important;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 480px) {
   .login-container {
-    width: 100vw;
-    height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 0 15px;
   }
-  .login-card {
-    width: 420px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  }
+  
   .title {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #303133;
-    font-size: 28px;
-    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 15px;
   }
-  .submit-btn {
-    width: 100%;
-  }
-  .tips {
-    text-align: center;
-    color: #909399;
-    font-size: 14px;
-    margin-top: 10px;
-  }
-  </style>
+}
+</style>

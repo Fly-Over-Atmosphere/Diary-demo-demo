@@ -1,7 +1,7 @@
 <template>
     <el-container class="layout-container">
       <!-- 侧边栏 -->
-      <el-aside width="220px" class="aside-container">
+      <el-aside :width="isSidebarOpen ? '220px' : '0px'" class="aside-container" :class="{ 'sidebar-closed': !isSidebarOpen }">
         <div class="logo">在线日记本</div>
         <el-menu
           :default-active="activeMenu"
@@ -21,6 +21,11 @@
             <el-icon><Menu /></el-icon>
             <span>分类管理</span>
           </el-menu-item>
+          <!-- 回收站菜单 -->
+          <el-menu-item index="/diary/recycle">
+            <el-icon><Delete /></el-icon>
+            <span>回收站</span>
+          </el-menu-item>
           <!-- 个人中心子菜单 -->
           <el-sub-menu index="user-center">
             <template #title>
@@ -37,6 +42,12 @@
       <el-container class="main-wrapper">
         <!-- 顶部头部栏 -->
         <el-header class="header-container">
+          <div class="header-left">
+            <el-button type="primary" circle @click="toggleSidebar" class="menu-toggle">
+              <el-icon v-if="isSidebarOpen"><ArrowLeft /></el-icon>
+              <el-icon v-else><Menu /></el-icon>
+            </el-button>
+          </div>
           <div class="user-info">
             <el-avatar :size="32" :src="userStore.userInfo.userPic" fit="cover">
               {{ userStore.userInfo.nickname?.charAt(0) || userStore.userInfo.username?.charAt(0) }}
@@ -59,17 +70,26 @@
   </template>
   
   <script setup>
-  import { computed, onMounted } from 'vue'
+  import { ref, computed, onMounted, onMounted as onMountedRef } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import { useUserStore } from '@/store/user'
   import { getUserInfoAPI } from '@/api/user'
+  import { Document, Menu, User, ArrowLeft, Delete, Calendar } from '@element-plus/icons-vue'
   
   // 路由实例
   const route = useRoute()
   const router = useRouter()
   // 用户状态管理
   const userStore = useUserStore()
+  
+  // 侧边栏状态
+  const isSidebarOpen = ref(true)
+  
+  // 切换侧边栏
+  const toggleSidebar = () => {
+    isSidebarOpen.value = !isSidebarOpen.value
+  }
   
   // 高亮当前激活的菜单，和路由路径完全匹配
   const activeMenu = computed(() => route.path)
@@ -87,6 +107,21 @@
         router.replace('/login')
       }
     }
+    
+    // 检测屏幕宽度，自动调整侧边栏状态
+    const checkScreenWidth = () => {
+      if (window.innerWidth < 768) {
+        isSidebarOpen.value = false
+      } else {
+        isSidebarOpen.value = true
+      }
+    }
+    
+    // 初始检查
+    checkScreenWidth()
+    
+    // 监听屏幕宽度变化
+    window.addEventListener('resize', checkScreenWidth)
   })
   
   // 退出登录方法
@@ -120,6 +155,11 @@
     background-color: #304156;
     height: 100%;
     overflow: hidden;
+    transition: width 0.3s ease;
+  }
+  
+  .sidebar-closed {
+    overflow: hidden;
   }
   
   /* 侧边栏logo */
@@ -148,10 +188,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 0 15px;
     border-bottom: 1px solid #e6e6e6;
     flex-shrink: 0;
     height: 60px;
+  }
+  
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  
+  .menu-toggle {
+    margin-right: 10px;
   }
   
   /* 头部用户信息 */
@@ -163,11 +212,15 @@
   .username {
     color: #303133;
     font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
   }
   
   /* 页面主内容区 */
   .main-container {
-    padding: 20px;
+    padding: 15px;
     overflow-y: auto;
     background-color: #f5f7fa;
     flex: 1;
@@ -181,5 +234,34 @@
   .fade-enter-from,
   .fade-leave-to {
     opacity: 0;
+  }
+  
+  /* 响应式设计 */
+  @media screen and (max-width: 768px) {
+    .header-container {
+      padding: 0 10px;
+    }
+    
+    .username {
+      max-width: 80px;
+    }
+    
+    .main-container {
+      padding: 10px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .header-container {
+      padding: 0 8px;
+    }
+    
+    .username {
+      display: none;
+    }
+    
+    .main-container {
+      padding: 8px;
+    }
   }
   </style>

@@ -45,6 +45,13 @@ const routes = [
         component: () => import('@/views/diary/DiaryEdit.vue'),
         meta: { title: '编辑日记 - 在线日记本' }
       },
+      // 回收站
+      {
+        path: '/diary/recycle',
+        name: 'RecycleBin',
+        component: () => import('@/views/diary/RecycleBin.vue'),
+        meta: { title: '回收站 - 在线日记本' }
+      },
       // 分类管理
       {
         path: '/category',

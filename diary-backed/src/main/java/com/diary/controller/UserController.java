@@ -94,4 +94,11 @@ public class UserController {
         userService.updatePwd(Md5Util.md5(newPwd));
         return Result.success();
     }
+
+    // 删除用户（管理员操作）
+    @DeleteMapping("/{id}")
+    public Result<?> deleteUser(@PathVariable Integer id) {
+        userService.removeUserById(id);
+        return Result.success();
+    }
 }

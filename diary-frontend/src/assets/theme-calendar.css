@@ -1,0 +1,239 @@
+/* 日历主题样式 */
+
+/* 基础日历样式 */
+.calendar-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  background-color: var(--calendar-bg);
+  transition: all 0.3s ease;
+}
+
+.calendar-header {
+  padding: 20px;
+  text-align: center;
+  background-color: var(--calendar-header-bg);
+  color: var(--calendar-header-text);
+  border-bottom: 1px solid var(--calendar-border);
+}
+
+.calendar-body {
+  padding: 20px;
+}
+
+/* 春日·简约 */
+.spring-day {
+  --calendar-bg: #f8f9fa;
+  --calendar-header-bg: #e8f5e8;
+  --calendar-header-text: #2e7d32;
+  --calendar-border: #c8e6c9;
+  --calendar-weekday: #4caf50;
+  --calendar-date: #333;
+  --calendar-date-hover: #e8f5e8;
+  --calendar-today: #4caf50;
+  --calendar-today-text: white;
+  --calendar-selected: #81c784;
+  --calendar-selected-text: white;
+}
+
+/* 春日·莫奈 */
+.spring-monet {
+  --calendar-bg: linear-gradient(135deg, #f1f8e9 0%, #e8f5e8 100%);
+  --calendar-header-bg: linear-gradient(135deg, #c8e6c9 0%, #81c784 100%);
+  --calendar-header-text: #2e7d32;
+  --calendar-border: #a5d6a7;
+  --calendar-weekday: #4caf50;
+  --calendar-date: #2e7d32;
+  --calendar-date-hover: rgba(129, 199, 132, 0.2);
+  --calendar-today: #4caf50;
+  --calendar-today-text: white;
+  --calendar-selected: #66bb6a;
+  --calendar-selected-text: white;
+  /* 莫奈油画风格 */
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(190, 231, 194, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(148, 204, 153, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(224, 247, 227, 0.3) 0%, transparent 50%);
+}
+
+/* 夏日·简约（莫奈油画风） */
+.summer-day {
+  --calendar-bg: linear-gradient(135deg, #e3f2fd 0%, #b3e5fc 100%);
+  --calendar-header-bg: linear-gradient(135deg, #bbdefb 0%, #64b5f6 100%);
+  --calendar-header-text: #1565c0;
+  --calendar-border: #90caf9;
+  --calendar-weekday: #1976d2;
+  --calendar-date: #1a237e;
+  --calendar-date-hover: rgba(100, 181, 246, 0.2);
+  --calendar-today: #1976d2;
+  --calendar-today-text: white;
+  --calendar-selected: #2196f3;
+  --calendar-selected-text: white;
+  /* 莫奈油画风格 */
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(173, 216, 230, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(144, 202, 249, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(224, 242, 254, 0.3) 0%, transparent 50%);
+}
+
+/* 夏日·莫奈 */
+.summer-monet {
+  --calendar-bg: linear-gradient(135deg, #bbdefb 0%, #e3f2fd 100%);
+  --calendar-header-bg: linear-gradient(135deg, #64b5f6 0%, #2196f3 100%);
+  --calendar-header-text: #1565c0;
+  --calendar-border: #90caf9;
+  --calendar-weekday: #1976d2;
+  --calendar-date: #1a237e;
+  --calendar-date-hover: rgba(100, 181, 246, 0.2);
+  --calendar-today: #1976d2;
+  --calendar-today-text: white;
+  --calendar-selected: #2196f3;
+  --calendar-selected-text: white;
+  /* 莫奈油画风格 */
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(173, 216, 230, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(144, 202, 249, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(224, 242, 254, 0.4) 0%, transparent 50%);
+}
+
+/* 秋日·简约 */
+.autumn-day {
+  --calendar-bg: #fff8e1;
+  --calendar-header-bg: #ffcc80;
+  --calendar-header-text: #e65100;
+  --calendar-border: #ffcc80;
+  --calendar-weekday: #ef6c00;
+  --calendar-date: #4e342e;
+  --calendar-date-hover: #ffe0b2;
+  --calendar-today: #f57c00;
+  --calendar-today-text: white;
+  --calendar-selected: #ff9800;
+  --calendar-selected-text: white;
+}
+
+/* 秋日·莫奈 */
+.autumn-monet {
+  --calendar-bg: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  --calendar-header-bg: linear-gradient(135deg, #ffcc80 0%, #f57c00 100%);
+  --calendar-header-text: #e65100;
+  --calendar-border: #ffb74d;
+  --calendar-weekday: #ef6c00;
+  --calendar-date: #4e342e;
+  --calendar-date-hover: rgba(255, 193, 7, 0.2);
+  --calendar-today: #f57c00;
+  --calendar-today-text: white;
+  --calendar-selected: #ff9800;
+  --calendar-selected-text: white;
+  /* 莫奈油画风格 */
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(255, 193, 7, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 152, 0, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 213, 79, 0.3) 0%, transparent 50%);
+}
+
+/* 冬日·简约 */
+.winter-day {
+  --calendar-bg: #f5f5f5;
+  --calendar-header-bg: #e0f7fa;
+  --calendar-header-text: #006064;
+  --calendar-border: #b2ebf2;
+  --calendar-weekday: #0097a7;
+  --calendar-date: #263238;
+  --calendar-date-hover: #e0f7fa;
+  --calendar-today: #00bcd4;
+  --calendar-today-text: white;
+  --calendar-selected: #26c6da;
+  --calendar-selected-text: white;
+}
+
+/* 冬日·莫奈 */
+.winter-monet {
+  --calendar-bg: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  --calendar-header-bg: linear-gradient(135deg, #ce93d8 0%, #ab47bc 100%);
+  --calendar-header-text: #4a148c;
+  --calendar-border: #ba68c8;
+  --calendar-weekday: #7b1fa2;
+  --calendar-date: #4a148c;
+  --calendar-date-hover: rgba(156, 39, 176, 0.2);
+  --calendar-today: #9c27b0;
+  --calendar-today-text: white;
+  --calendar-selected: #7b1fa2;
+  --calendar-selected-text: white;
+  /* 莫奈油画风格 */
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(206, 147, 216, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(156, 39, 176, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(225, 190, 231, 0.3) 0%, transparent 50%);
+}
+
+/* 应用主题到日历组件 */
+.el-calendar {
+  background-color: var(--calendar-bg) !important;
+  border: 1px solid var(--calendar-border) !important;
+  border-radius: 8px;
+}
+
+.el-calendar__header {
+  background-color: var(--calendar-header-bg) !important;
+  color: var(--calendar-header-text) !important;
+  padding: 15px;
+  border-bottom: 1px solid var(--calendar-border) !important;
+}
+
+.el-calendar__header .el-button {
+  color: var(--calendar-header-text) !important;
+}
+
+.el-calendar__weekdays {
+  background-color: var(--calendar-header-bg) !important;
+  border-bottom: 1px solid var(--calendar-border) !important;
+}
+
+.el-calendar__weekdays th {
+  color: var(--calendar-weekday) !important;
+  font-weight: 600;
+}
+
+.el-calendar-day {
+  color: var(--calendar-date) !important;
+  transition: all 0.3s ease;
+}
+
+.el-calendar-day:hover {
+  background-color: var(--calendar-date-hover) !important;
+  border-radius: 4px;
+}
+
+.el-calendar-day.is-today {
+  color: var(--calendar-today-text) !important;
+  background-color: var(--calendar-today) !important;
+  border-radius: 4px;
+}
+
+.el-calendar-day.is-selected {
+  color: var(--calendar-selected-text) !important;
+  background-color: var(--calendar-selected) !important;
+  border-radius: 4px;
+}
+
+/* 平滑过渡 */
+.el-calendar,
+.el-calendar__header,
+.el-calendar__weekdays,
+.el-calendar-day {
+  transition: all 0.3s ease;
+}
+
+/* 莫奈油画风特效 */
+.summer-day .el-calendar {
+  box-shadow: 
+    0 4px 20px rgba(100, 181, 246, 0.3),
+    0 2px 10px rgba(173, 216, 230, 0.2);
+}
+
+.summer-day .el-calendar-day {
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}

@@ -46,3 +46,30 @@ export const getDiaryListAPI = (params) => {
     params
   })
 }
+
+// 6. 回收站列表
+export const getRecycleBinListAPI = (params) => {
+  return request({
+    method: 'GET',
+    url: '/article/recycle',
+    params
+  })
+}
+
+// 7. 恢复日记
+export const restoreDiaryAPI = (id) => {
+  return request({
+    method: 'PUT',
+    url: '/article/restore',
+    params: { id }
+  })
+}
+
+// 8. 永久删除日记
+export const permanentlyDeleteDiaryAPI = (id) => {
+  return request({
+    method: 'DELETE',
+    url: '/article/permanent',
+    params: { id }
+  })
+}

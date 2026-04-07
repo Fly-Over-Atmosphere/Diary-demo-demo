@@ -32,3 +32,8 @@ mybatis-plus:
 jwt:
   secret: diary-secret-key-1234567890  # JWT???????
   expiration: 86400000  # ?????1?????
+
+# 文件上传配置
+upload:
+  path: C:/Users/鸡尾酒/Desktop/新建文件夹 (2)/Education/diary-backed/profile_photo/  # 头像存储路径
+  access-url: http://localhost:8080/profile_photo/

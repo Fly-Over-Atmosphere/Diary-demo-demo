@@ -18,4 +18,7 @@ public interface UserService extends IService<User> {
 
     // 更新密码
     void updatePwd(String newPwd);
+
+    // 删除用户（同时删除用户头像文件夹）
+    void removeUserById(Integer id);
 }

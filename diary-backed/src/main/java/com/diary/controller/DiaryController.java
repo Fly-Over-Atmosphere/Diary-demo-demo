@@ -57,4 +57,28 @@ public class DiaryController {
         PageBean<Diary> pageBean = diaryService.listByPage(pageNum, pageSize, categoryId, state);
         return Result.success(pageBean);
     }
+
+    // 3.6 回收站列表
+    @GetMapping("/recycle")
+    public Result<PageBean<Diary>> recycleBinList(
+            @RequestParam Integer pageNum,
+            @RequestParam Integer pageSize
+    ) {
+        PageBean<Diary> pageBean = diaryService.listDeletedByPage(pageNum, pageSize);
+        return Result.success(pageBean);
+    }
+
+    // 3.7 恢复日记
+    @PutMapping("/restore")
+    public Result<?> restoreArticle(@RequestParam Integer id) {
+        diaryService.restoreDiary(id);
+        return Result.success();
+    }
+
+    // 3.8 永久删除日记
+    @DeleteMapping("/permanent")
+    public Result<?> permanentlyDeleteArticle(@RequestParam Integer id) {
+        diaryService.permanentlyDeleteById(id);
+        return Result.success();
+    }
 }

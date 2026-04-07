@@ -81,7 +81,7 @@
   <script setup>
   import { ref, onMounted, onBeforeUnmount } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import { ElMessage } from 'element-plus'
+  import { ElMessage, ElMessageBox } from 'element-plus'
   // 适配diary.js的API引用
   import { addDiaryAPI, updateDiaryAPI, getDiaryDetailAPI, getDiaryListAPI } from '@/api/diary'
   import { getCategoryListAPI } from '@/api/category'
@@ -100,22 +100,22 @@
   // 编辑器实例
   const editorRef = ref()
   
-  // 天气选项
+  // 天气选项（带表情符号）
   const weatherOptions = ref([
-    { label: '晴天', value: 'sunny' },
-    { label: '多云', value: 'cloudy' },
-    { label: '雨天', value: 'rainy' },
-    { label: '雪天', value: 'snowy' },
-    { label: '阴天', value: 'overcast' }
+    { label: '☀️ 晴天', value: 'sunny' },
+    { label: '⛅ 多云', value: 'cloudy' },
+    { label: '🌧️ 雨天', value: 'rainy' },
+    { label: '❄️ 雪天', value: 'snowy' },
+    { label: '☁️ 阴天', value: 'overcast' }
   ])
 
-  // 心情选项
+  // 心情选项（带表情符号）
   const moodOptions = ref([
-    { label: '开心', value: 'happy' },
-    { label: '难过', value: 'sad' },
-    { label: '平静', value: 'calm' },
-    { label: '愤怒', value: 'angry' },
-    { label: '焦虑', value: 'anxious' }
+    { label: '😊 开心', value: 'happy' },
+    { label: '😢 难过', value: 'sad' },
+    { label: '😌 平静', value: 'calm' },
+    { label: '😠 愤怒', value: 'angry' },
+    { label: '😰 焦虑', value: 'anxious' }
   ])
 
   // 表单数据（严格匹配接口文档3.1/3.2的请求参数）
@@ -239,9 +239,9 @@
   
   <style scoped>
   .diary-edit-container {
-    max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
-    padding: 20px;
+    padding: 15px;
   }
   
   .el-card {
@@ -273,15 +273,60 @@
     z-index: 1;
   }
   
-
-  
   .el-button-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
   
   .el-button {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+  }
+  
+  /* 响应式设计 */
+  @media screen and (max-width: 768px) {
+    .diary-edit-container {
+      padding: 10px;
+    }
+    
+    .el-form-item {
+      margin-bottom: 15px;
+    }
+    
+    .el-form-item__label {
+      font-size: 14px;
+    }
+    
+    .el-button-group {
+      gap: 5px;
+    }
+    
+    .el-button {
+      font-size: 12px;
+      padding: 8px 12px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .diary-edit-container {
+      padding: 8px;
+    }
+    
+    .el-form-item__label {
+      width: 80px !important;
+      font-size: 12px;
+    }
+    
+    .el-form-item__content {
+      margin-left: 90px !important;
+    }
+    
+    .el-select {
+      width: 100% !important;
+    }
+    
+    :deep(.w-e-text-container) {
+      height: 250px !important;
+    }
   }
   </style>
